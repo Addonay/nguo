@@ -1,0 +1,28 @@
+@theme {
+  --color-primary: #191919;
+  --color-primary-foreground: white;
+  --color-background: white;
+  --color-foreground: #191919;
+  --color-border: #dedede;
+  --color-muted: #f3f4f6;
+  --color-ring: #366190;
+  --color-sky: #e6eff7;
+}
+[data-slot="button"] {
+  border-radius: 6px;
+  height: 44px;
+  padding: 0 21px;
+  font-weight: 540;
+  gap: 12px;
+  box-shadow:
+    inset 0 1px 1px #ffffff38,
+    0 2px 3px #15151521;
+}
+[data-slot="button"][aria-disabled="true"] {
+  opacity: 0.45;
+  pointer-events: none;
+}
+:focus-visible {
+  outline: 2px solid #366190;
+  outline-offset: 4px;
+}

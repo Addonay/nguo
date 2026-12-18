@@ -1,0 +1,13 @@
+{
+  "name": "@nguo/ui",
+  "type": "module",
+  "exports": {
+    ".": "./button/index.ts",
+    "./theme.css": "./theme.css"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3",
+    "tailwind-variants": "^3"
+  }
+}
