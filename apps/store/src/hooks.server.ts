@@ -2,6 +2,10 @@ import type { Handle } from "@sveltejs/kit/hooks";
 import { PUBLIC_CONVEX_SITE_URL, PUBLIC_CONVEX_URL } from "$app/env/public";
 import { ConvexHttpClient } from "convex/browser";
 import { api } from "@nguo/backend/api";
+import { installDemoFetch } from "#lib/server/demo-fetch.ts";
+
+// Preview build: answer Convex calls from seed data in-process.
+installDemoFetch();
 
 const SESSION_COOKIE = "nguo-session";
 const UUID_RE = /^[a-f0-9-]{36}$/;

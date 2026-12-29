@@ -1,6 +1,6 @@
 <script lang="ts">
   import "./layout.css";
-  import { onMount, untrack } from "svelte";
+  import { untrack } from "svelte";
   import { page } from "$app/state";
   import ShoppingBag from "@lucide/svelte/icons/shopping-bag";
   import Search from "@lucide/svelte/icons/search";
@@ -22,7 +22,7 @@
     store.hydrate(data);
   });
 
-  onMount(() => store.connect());
+  // Preview build: no live Convex connection.
 
   $effect(() => {
     page.url.href;
@@ -38,8 +38,8 @@
 
 <div class="store-shell">
   <div class="notice">
-    Complimentary studio pickup in Nairobi <span>✳</span> Delivery across the
-    city for KSh 300
+    Design preview with sample data <span>✳</span> Bag works, but orders and
+    accounts aren't live
   </div>
   <header class="store-header">
     <Button
