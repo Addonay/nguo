@@ -504,3 +504,19 @@ details {
     transition: none !important;
   }
 }
+
+/* Shop grid on phones: lead with the product shot (there's no hover to swap). */
+.view-narrow {
+  display: none !important;
+}
+@media (max-width: 780px) {
+  .tiles.auto-flat .crop .swap {
+    opacity: 1;
+  }
+  .view-wide {
+    display: none !important;
+  }
+  .view-narrow {
+    display: inline-flex !important;
+  }
+}
