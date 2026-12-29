@@ -1,0 +1,23 @@
+{
+  "name": "@nguo/domain",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./schemas": "./src/schemas.ts",
+    "./errors": "./src/errors.ts",
+    "./services": "./src/services.ts",
+    "./runtime": "./src/runtime.ts"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "tsc --noEmit"
+  },
+  "dependencies": {
+    "effect": "4.2.1"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3"
+  }
+}

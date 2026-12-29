@@ -1,0 +1,153 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource/anton/latin-400.css";
+@import "@nguo/ui/theme.css";
+@source "../../../../packages/ui/src";
+
+html {
+  overscroll-behavior-y: none;
+  scrollbar-gutter: stable;
+  background: linear-gradient(
+      to bottom,
+      #ffffff 0%,
+      #ffffff 30%,
+      #f6f6f3 30%,
+      #f6f6f3 100%
+    )
+    fixed;
+  background-color: #f6f6f3;
+}
+body {
+  font:
+    14px/1.5 "Inter Variable",
+    sans-serif;
+  color: var(--foreground);
+  --edge: 4vw;
+  letter-spacing: -0.015em;
+  overscroll-behavior-y: none;
+  background: transparent;
+  min-height: 100dvh;
+}
+.studio-header,
+.studio-nav,
+.tools,
+.line {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.studio-header,
+.line {
+  justify-content: space-between;
+}
+.studio-header {
+  padding: 0 var(--edge);
+  height: 76px;
+  font-weight: 520;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--background);
+  border-bottom: 1px solid #e6e6e1;
+}
+.studio-nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 32px;
+}
+.studio-nav a:hover,
+.studio-nav a.active {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.logo {
+  font:
+    36px/1 Anton,
+    sans-serif;
+  letter-spacing: -0.046em;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo .wordmark {
+  display: inline-flex;
+  align-items: flex-start;
+}
+.logo sup {
+  font:
+    600 11px/1 "Inter Variable",
+    sans-serif;
+  margin-left: 2px;
+  margin-top: 3px;
+  letter-spacing: 0;
+}
+.logo .studio-pill {
+  font:
+    500 11px/1 "Inter Variable",
+    sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: #f1f1ed;
+}
+.mobile-trigger {
+  display: none;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+h2,
+h3 {
+  font-weight: 510;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+@media (max-width: 780px) {
+  .mobile-trigger {
+    display: inline-flex;
+  }
+  .studio-nav {
+    display: none;
+  }
+  .studio-nav.open {
+    display: flex;
+    background: var(--background);
+    z-index: 15;
+    top: 66px;
+    width: 100%;
+    padding: 20px var(--edge);
+    border-bottom: 1px solid #e6e6e1;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .studio-header {
+    height: 66px;
+    gap: 10px;
+  }
+  .logo {
+    font-size: 24px;
+    gap: 6px;
+  }
+  .logo .studio-pill {
+    font-size: 10px;
+    padding: 4px 7px;
+  }
+  .tools {
+    gap: 6px;
+    font-size: 13px;
+  }
+  .hide-sm {
+    display: none;
+  }
+}
+@media (max-width: 420px) {
+  .logo .studio-pill {
+    display: none;
+  }
+}
