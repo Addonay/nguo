@@ -10,7 +10,13 @@
   let {
     items,
     flat = false,
-  }: { items: readonly ProductDTO[]; flat?: boolean } = $props();
+    autoFlat = false,
+  }: {
+    items: readonly ProductDTO[];
+    flat?: boolean;
+    /** On phones, show the product shot first (see .auto-flat in layout.css). */
+    autoFlat?: boolean;
+  } = $props();
 </script>
 
 <svelte:window
@@ -22,7 +28,7 @@
   }}
 />
 
-<div class="tiles">
+<div class="tiles" class:auto-flat={autoFlat}>
   {#each items as p (p.productId)}
     {@const saveAction = bagMutationForm.for(`save-${p.productId}`)}
     {@const saved = store.cart.isSaved(p.productId)}

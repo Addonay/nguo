@@ -28,7 +28,11 @@
   let q = $derived(params.get("q") ?? params.get("search") ?? "");
   let size = $derived(params.get("size") ?? "");
   let sort = $derived(params.get("sort") ?? "");
-  let flat = $derived(params.get("view") === "flat");
+  // view=flat / view=model pick a view; with neither, phones default to the
+  // product shot and larger screens to the on-model photo.
+  let view = $derived(params.get("view") ?? "");
+  let flat = $derived(view === "flat");
+  let autoView = $derived(view !== "flat" && view !== "model");
   let genderFilter = $derived(params.get("for") ?? "");
   let savedOnly = $derived(params.has("saved"));
 
@@ -103,7 +107,7 @@
         {#if params.has("category")}<input type="hidden" name="category" value={params.get("category") ?? ""} />{/if}
         {#if params.has("edit")}<input type="hidden" name="edit" value={params.get("edit") ?? ""} />{/if}
         {#if savedOnly}<input type="hidden" name="saved" value="1" />{/if}
-        {#if flat}<input type="hidden" name="view" value="flat" />{/if}
+        {#if !autoView}<input type="hidden" name="view" value={view} />{/if}
 
         <Input
           bind:ref={searchEl}
@@ -141,19 +145,40 @@
 
         <Button type="submit" variant="outline">Apply</Button>
 
-        <Button
-          type="button"
-          variant="pill"
-          aria-pressed={flat}
-          onclick={() => updateQuery({ view: flat ? "" : "flat" })}
-        >
-          {flat ? "On model" : "Product view"}
-        </Button>
+        {#if autoView}
+          <Button
+            type="button"
+            variant="pill"
+            class="view-wide"
+            aria-pressed={false}
+            onclick={() => updateQuery({ view: "flat" })}
+          >
+            Product view
+          </Button>
+          <Button
+            type="button"
+            variant="pill"
+            class="view-narrow"
+            aria-pressed={false}
+            onclick={() => updateQuery({ view: "model" })}
+          >
+            On model
+          </Button>
+        {:else}
+          <Button
+            type="button"
+            variant="pill"
+            aria-pressed={flat}
+            onclick={() => updateQuery({ view: flat ? "model" : "flat" })}
+          >
+            {flat ? "On model" : "Product view"}
+          </Button>
+        {/if}
       </form>
     </div>
 
     {#if items.length}
-      <Grid {items} {flat} />
+      <Grid {items} {flat} autoFlat={autoView} />
     {:else}
       <Empty.Root class="bg-sand border-0 rounded-xl py-12">
         <Empty.Header>
