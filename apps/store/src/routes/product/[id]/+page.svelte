@@ -139,9 +139,9 @@
   <section class="pad">
     <h2 class="heading">You may also like</h2>
     <Grid
-      items={store.catalog.products.filter(
-        (x) => x.gender === p.gender && x.productId !== p.productId,
-      )}
+      items={store.catalog.products
+        .filter((x) => x.gender === p.gender && x.productId !== p.productId)
+        .slice(0, 4)}
     />
   </section>
 {:else}

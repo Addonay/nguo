@@ -21,13 +21,6 @@ export class CatalogStore {
   stock = $state<Record<string, number>>({});
 
   byId = $derived(new Map(this.products.map((p) => [p.productId, p])));
-  bestSellers = $derived(this.products.filter((p) => p.isBestSeller));
-  latest = $derived(this.products.filter((p) => p.isLatest));
-  featuredBrands = $derived(
-    this.products.filter((p): p is ProductDTO & { brandLabel: string } =>
-      Boolean(p.brandLabel),
-    ),
-  );
 
   hydrate(snapshot: CatalogSnapshot) {
     this.products = snapshot.products;

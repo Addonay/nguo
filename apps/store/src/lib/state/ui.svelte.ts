@@ -12,7 +12,7 @@ export const FOOTER_TOPICS = {
   Terms:
     "Use this store for browsing and simulated checkout. Prices, ratings, brands and stock are illustrative. No payments are taken.",
   Copyright:
-    "The landing page design is by Shuvo on Dribbble. The photographs are generated for this prototype. Brand names and marks belong to their respective owners.",
+    "The photographs are generated for this prototype. Product names, prices and stock are illustrative.",
 } as const;
 
 export type FooterTopic = keyof typeof FOOTER_TOPICS;
@@ -22,18 +22,6 @@ export class StoreUI {
   footerOpen = $state(false);
   footerTopic = $state<FooterTopic>("Shopping guide");
 
-  quickAddOpen = $state(false);
-  quickAddProductId = $state<number | null>(null);
-  quickAddAdded = $state(false);
-
-  heroSlide = $state(0);
-  heroPaused = $state(false);
-  heroHovering = $state(false);
-  heroAnnouncement = $state("");
-
-  bestSellerOffset = $state(0);
-  activeBrandIndex = $state(1);
-
   inlineQuickProductId = $state<number | null>(null);
   inlineAddedProductId = $state<number | null>(null);
 
@@ -42,21 +30,5 @@ export class StoreUI {
   openFooter(topic: FooterTopic) {
     this.footerTopic = topic;
     this.footerOpen = true;
-  }
-
-  openQuickAdd(productId: number) {
-    this.quickAddProductId = productId;
-    this.quickAddAdded = false;
-    this.quickAddOpen = true;
-  }
-
-  closeQuickAdd() {
-    this.quickAddOpen = false;
-    this.quickAddAdded = false;
-  }
-
-  selectHeroSlide(index: number, label: string, total: number) {
-    this.heroSlide = index;
-    this.heroAnnouncement = `Showing look ${index + 1} of ${total}: ${label}`;
   }
 }

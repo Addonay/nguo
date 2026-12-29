@@ -22,17 +22,6 @@ html:has(main.store) {
     fixed;
   background-color: #141414;
 }
-html:has(main.landing) {
-  background: linear-gradient(
-      to bottom,
-      #e1e3e2 0%,
-      #e1e3e2 50%,
-      #141414 50%,
-      #141414 100%
-    )
-    fixed;
-  background-color: #141414;
-}
 body {
   font:
     14px/1.5 "Inter Variable",
@@ -336,12 +325,25 @@ details {
   padding-top: 20px;
   border-top: 1px solid var(--border);
 }
+/* Cut-out product shots: sit them on a sand tile so they read like the photographed pieces */
 .single img {
   object-fit: contain;
-  background: white;
+  mix-blend-mode: multiply;
+}
+.crop.single {
+  background: #efede6;
+}
+.crop.single img {
+  padding: 10%;
+}
+.gallery.single {
+  background: #efede6;
+  border-radius: 6px;
 }
 .gallery.single .detail {
   width: 100%;
+  aspect-ratio: 4 / 5;
+  padding: 8%;
 }
 .turn {
   transform: rotate(45deg);

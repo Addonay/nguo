@@ -15,7 +15,6 @@
 
   let { data, children }: LayoutProps = $props();
   const store = setStore(new StoreApp());
-  let home = $derived(page.url.pathname === "/");
 
   // Seed synchronously during SSR (works without JS), then stay synced on navigation
   store.hydrate(untrack(() => data));
@@ -38,62 +37,60 @@
 <Toaster />
 
 <div class="store-shell">
-  {#if !home}
-    <div class="notice">
-      Complimentary studio pickup in Nairobi <span>✳</span> Delivery across the
-      city for KSh 300
-    </div>
-    <header class="store-header">
-      <Button
-        variant="ghost"
-        size="icon-sm"
-        class="mobile-trigger"
-        aria-label="Menu"
-        aria-expanded={store.ui.mobileMenu}
-        onclick={() => (store.ui.mobileMenu = !store.ui.mobileMenu)}
-      >
-        {#if store.ui.mobileMenu}<X />{:else}<Menu />{/if}
-      </Button>
-      <a class="logo" href="/">NGUO<sup>®</sup></a>
-      <nav class="store-nav" class:open={store.ui.mobileMenu}>
-        {#each ["New in", "Women", "Men", "Collections"] as label, i}
-          {@const href = [
-            "/shop",
-            "/shop?for=Women",
-            "/shop?for=Men",
-            "/shop?collections",
-          ][i]}
-          <a
-            class:active={page.url.pathname + page.url.search === href}
-            {href}
-          >
-            {label}
-          </a>
-        {/each}
-      </nav>
-      <div class="tools">
-        <a href="/shop?search" aria-label="Search">
-          <Search />
-        </a>
-        <a href="/shop?saved" aria-label="Saved pieces">
-          <Heart fill={store.cart.savedCount ? "currentColor" : "none"} />
-        </a>
+  <div class="notice">
+    Complimentary studio pickup in Nairobi <span>✳</span> Delivery across the
+    city for KSh 300
+  </div>
+  <header class="store-header">
+    <Button
+      variant="ghost"
+      size="icon-sm"
+      class="mobile-trigger"
+      aria-label="Menu"
+      aria-expanded={store.ui.mobileMenu}
+      onclick={() => (store.ui.mobileMenu = !store.ui.mobileMenu)}
+    >
+      {#if store.ui.mobileMenu}<X />{:else}<Menu />{/if}
+    </Button>
+    <a class="logo" href="/">NGUO<sup>®</sup></a>
+    <nav class="store-nav" class:open={store.ui.mobileMenu}>
+      {#each ["New in", "Women", "Men", "Collections"] as label, i}
+        {@const href = [
+          "/shop",
+          "/shop?for=Women",
+          "/shop?for=Men",
+          "/shop?collections",
+        ][i]}
         <a
-          href="/account"
-          aria-label={store.auth.user
-            ? `Account (${store.auth.user.name})`
-            : "Account"}
-          class="acct-link"
+          class:active={page.url.pathname + page.url.search === href}
+          {href}
         >
-          <User />{#if store.auth.user}<i class="signed-dot" aria-hidden="true"
-            ></i>{/if}
+          {label}
         </a>
-        <a href="/bag" aria-label="Shopping bag">
-          <ShoppingBag /><span>Bag</span> ({store.cart.count})
-        </a>
-      </div>
-    </header>
-  {/if}
+      {/each}
+    </nav>
+    <div class="tools">
+      <a href="/shop?search" aria-label="Search">
+        <Search />
+      </a>
+      <a href="/shop?saved" aria-label="Saved pieces">
+        <Heart fill={store.cart.savedCount ? "currentColor" : "none"} />
+      </a>
+      <a
+        href="/account"
+        aria-label={store.auth.user
+          ? `Account (${store.auth.user.name})`
+          : "Account"}
+        class="acct-link"
+      >
+        <User />{#if store.auth.user}<i class="signed-dot" aria-hidden="true"
+          ></i>{/if}
+      </a>
+      <a href="/bag" aria-label="Shopping bag">
+        <ShoppingBag /><span>Bag</span> ({store.cart.count})
+      </a>
+    </div>
+  </header>
 
   {#if store.ui.error}
     <div class="sync-wrap" role="alert">
@@ -113,7 +110,7 @@
     </div>
   {/if}
 
-  <main class="store" class:landing={home}>{@render children()}</main>
+  <main class="store">{@render children()}</main>
   <StoreFooter />
 </div>
 
@@ -153,10 +150,6 @@
     border-radius: 0 0 32px 32px;
     position: relative;
     z-index: 1;
-  }
-  main.landing {
-    background: #e1e3e2;
-    padding-bottom: clamp(96px, 11vw, 200px);
   }
   @media (max-width: 650px) {
     main.store {

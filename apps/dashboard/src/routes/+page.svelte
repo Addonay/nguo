@@ -103,7 +103,7 @@
       <Card.Root class="p-2 shadow-sm">
         <Card.Header class="gap-4">
           <Badge variant="olive">
-            <Lock data-icon="inline-start" /> Studio Access · Better Auth
+            <Lock data-icon="inline-start" /> Studio access
           </Badge>
           <div>
             <Card.Title class="text-3xl font-medium tracking-tight">
@@ -112,8 +112,9 @@
                 : "Create operator account"}
             </Card.Title>
             <Card.Description class="mt-2">
-              Email &amp; password authentication backed by Convex, Effect v4,
-              and progressively enhanced SvelteKit remote forms.
+              {studio.ui.authMode === "signin"
+                ? "Sign in with your studio account to manage orders and stock."
+                : "You need an invite code from the studio to create an operator account."}
             </Card.Description>
           </div>
           <div class="mode-tabs">
@@ -186,17 +187,19 @@
                 <Button type="submit" disabled={signInStudioForm.pending > 0}>
                   {signInStudioForm.pending > 0 ? "Signing in…" : "Sign in"}
                 </Button>
-                <Button
-                  type="button"
-                  variant="outline"
-                  onclick={() => {
-                    studio.ui.authMode = "signin";
-                    signInStudioForm.fields.email.set("studio@nguo.ke");
-                    signInStudioForm.fields.password.set("nguo-studio-2026");
-                  }}
-                >
-                  Fill demo operator
-                </Button>
+                {#if import.meta.env.DEV}
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onclick={() => {
+                      studio.ui.authMode = "signin";
+                      signInStudioForm.fields.email.set("studio@nguo.ke");
+                      signInStudioForm.fields.password.set("nguo-studio-2026");
+                    }}
+                  >
+                    Fill demo operator
+                  </Button>
+                {/if}
               </div>
             </form>
           {:else}
@@ -249,7 +252,7 @@
                     Studio invite code
                   </Field.FieldLabel>
                   <Input
-                    {...signUpOperatorForm.fields.inviteCode.as("text", "NGUO-STUDIO")}
+                    {...signUpOperatorForm.fields.inviteCode.as("text", import.meta.env.DEV ? "NGUO-STUDIO" : "")}
                     id="op-invite"
                     required
                   />
@@ -264,10 +267,12 @@
             </form>
           {/if}
 
-          <div class="demo-hint">
-            <strong>Local demo operator:</strong> <code>studio@nguo.ke</code> /
-            <code>nguo-studio-2026</code>
-          </div>
+          {#if import.meta.env.DEV}
+            <div class="demo-hint">
+              <strong>Local demo operator:</strong> <code>studio@nguo.ke</code> /
+              <code>nguo-studio-2026</code>
+            </div>
+          {/if}
         </Card.Content>
       </Card.Root>
     </section>
@@ -298,7 +303,7 @@
                 Studio invite code
               </Field.FieldLabel>
               <Input
-                {...redeemInviteForm.fields.inviteCode.as("text", "NGUO-STUDIO")}
+                {...redeemInviteForm.fields.inviteCode.as("text", import.meta.env.DEV ? "NGUO-STUDIO" : "")}
                 id="redeem-code"
                 required
               />
@@ -322,8 +327,8 @@
           <h2 class="text-3xl mb-1.5">Studio overview</h2>
           <small class="text-muted-foreground">
             Nairobi　 /　 {studio.connection.ready
-              ? "Live · Local Convex + Better Auth"
-              : "Synced · Connecting live stream…"}
+              ? "Live"
+              : "Connecting…"}
           </small>
         </div>
         <Button href={stock ? "/" : "/?inventory"}>

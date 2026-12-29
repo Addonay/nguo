@@ -12,7 +12,7 @@
 <footer id="help">
   <div class="inside">
     <div class="links">
-      <a class="brand" href="/">Nguo</a>
+      <a class="brand" href="/">NGUO<sup>®</sup></a>
       <section>
         <h2>Shop</h2>
         <a href="/shop">New arrivals</a>
@@ -81,16 +81,7 @@
       </div>
     </div>
   </div>
-  <svg
-    aria-hidden="true"
-    class="watermark"
-    viewBox="0 0 1000 114"
-    preserveAspectRatio="none"
-  >
-    <text x="-25" y="228" textLength="1048" lengthAdjust="spacingAndGlyphs">
-      Nguo
-    </text>
-  </svg>
+  <div class="watermark" aria-hidden="true">NGUO</div>
 </footer>
 
 <Dialog.Root bind:open={store.ui.footerOpen}>
@@ -99,20 +90,12 @@
       <Dialog.Title class="text-xl font-semibold">
         {store.ui.footerTopic}
       </Dialog.Title>
-      <Dialog.Description class="text-sm text-muted-foreground leading-relaxed pt-2">
+      <Dialog.Description
+        class="text-sm text-muted-foreground leading-relaxed pt-2"
+      >
         {FOOTER_TOPICS[store.ui.footerTopic]}
       </Dialog.Description>
     </Dialog.Header>
-    {#if store.ui.footerTopic === "Copyright"}
-      <Button
-        variant="link"
-        size="none"
-        class="justify-start mt-1"
-        href="https://dribbble.com/shots/22979354-eCommerce-Clothing-Landing-Page"
-      >
-        Original design ↗
-      </Button>
-    {/if}
   </Dialog.Content>
 </Dialog.Root>
 
@@ -137,11 +120,19 @@
     gap: 20px;
   }
   .brand {
-    font-size: 27px;
-    line-height: 1;
-    font-weight: 760;
-    letter-spacing: -0.055em;
+    font:
+      34px/1 Anton,
+      sans-serif;
+    letter-spacing: -0.046em;
     justify-self: start;
+  }
+  .brand sup {
+    font:
+      600 11px "Inter Variable",
+      sans-serif;
+    top: -2em;
+    margin-left: 3px;
+    letter-spacing: 0;
   }
   section {
     display: flex;
@@ -188,16 +179,15 @@
     height: 18px;
   }
   .watermark {
-    display: block;
-    width: 100%;
-    height: 11.4vw;
-    margin-top: clamp(90px, 10.4vw, 180px);
-    overflow: hidden;
-    fill: #222;
+    margin-top: clamp(56px, 6vw, 96px);
     font:
-      850 300px "Inter Variable",
+      clamp(120px, 27.5vw, 520px) / 0.8 Anton,
       sans-serif;
-    letter-spacing: -0.075em;
+    letter-spacing: -0.03em;
+    text-align: center;
+    color: #1c1c1c;
+    overflow: hidden;
+    height: 0.74em;
     user-select: none;
   }
   @media (max-width: 1060px) {
@@ -231,7 +221,7 @@
       padding: 0;
     }
     .watermark {
-      margin-top: 72px;
+      margin-top: 48px;
     }
   }
   @media (max-width: 520px) {
@@ -256,9 +246,6 @@
     }
     .shortcuts {
       margin-left: 0;
-    }
-    .watermark {
-      height: 15vw;
     }
   }
 </style>
