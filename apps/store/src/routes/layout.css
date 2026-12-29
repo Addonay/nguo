@@ -469,3 +469,38 @@ details {
     font-size: 30px;
   }
 }
+
+/* Scroll reveals (see lib/motion.ts). Only hide things once JS is known to run. */
+.js [data-reveal] {
+  transition:
+    opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms),
+    transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms),
+    clip-path 1.3s cubic-bezier(0.7, 0, 0.2, 1) var(--d, 0ms);
+}
+.js [data-reveal="up"]:not(.in) {
+  opacity: 0;
+  transform: translate3d(0, 48px, 0);
+}
+.js [data-reveal="fade"]:not(.in) {
+  opacity: 0;
+}
+/* The observed element stays unclipped (a clipped target never counts as
+   visible); its .clip child does the wipe. */
+.js [data-reveal="clip"] .clip {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 1.3s cubic-bezier(0.7, 0, 0.2, 1) var(--d, 0ms);
+}
+.js [data-reveal="clip"]:not(.in) .clip {
+  clip-path: inset(100% 0 0 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .js [data-reveal] .clip {
+    clip-path: none !important;
+    transition: none !important;
+  }
+}
