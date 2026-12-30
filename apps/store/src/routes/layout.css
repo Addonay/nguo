@@ -509,9 +509,27 @@ details {
 .view-narrow {
   display: none !important;
 }
+.detail-flat {
+  display: none;
+}
+.auto-thumb-wide {
+  border-color: var(--foreground) !important;
+}
 @media (max-width: 780px) {
   .tiles.auto-flat .crop .swap {
     opacity: 1;
+  }
+  .detail-model {
+    display: none;
+  }
+  .detail-flat {
+    display: block;
+  }
+  .auto-thumb-wide {
+    border-color: transparent !important;
+  }
+  .auto-thumb-narrow {
+    border-color: var(--foreground) !important;
   }
   .view-wide {
     display: none !important;
