@@ -7,7 +7,11 @@
   import { addToBagForm, bagMutationForm } from "#lib/store.remote.ts";
 
   const store = useStore();
-  let flat = $derived(page.url.searchParams.get("view") === "flat");
+  // view=flat / view=model pick a view; with neither, phones open on the
+  // product shot and larger screens on the on-model photo.
+  let view = $derived(page.url.searchParams.get("view") ?? "");
+  let flat = $derived(view === "flat");
+  let autoView = $derived(view !== "flat" && view !== "model");
   let id = $derived(Number(page.params.id));
   let p = $derived(store.catalog.product(id));
   let selectedSize = $state("");
@@ -24,21 +28,26 @@
   {@const activeAddForm = addToBagForm.for(`pdp-add-${p.productId}`)}
   <section class="split pad">
     <div class="gallery" class:single={p.image === p.flatImage}>
-      <img
-        class="detail"
-        src={flat ? p.flatImage : p.image}
-        alt={p.name}
-      />
+      {#if autoView && p.image !== p.flatImage}
+        <img class="detail detail-model" src={p.image} alt={p.name} />
+        <img class="detail detail-flat" src={p.flatImage} alt={p.name} />
+      {:else}
+        <img
+          class="detail"
+          src={flat ? p.flatImage : p.image}
+          alt={p.name}
+        />
+      {/if}
       {#if p.image !== p.flatImage}
         <div>
           {#each [false, true] as mode}
             <Button
               variant="ghost"
               size="none"
-              class="rounded-md overflow-hidden p-0 border border-transparent aria-pressed:border-foreground"
+              class={`rounded-md overflow-hidden p-0 border border-transparent aria-pressed:border-foreground ${autoView ? (mode ? "auto-thumb-narrow" : "auto-thumb-wide") : ""}`}
               aria-label={mode ? "Product view" : "On model"}
-              aria-pressed={flat === mode}
-              href={`/product/${p.productId}${mode ? "?view=flat" : ""}`}
+              aria-pressed={autoView ? undefined : flat === mode}
+              href={`/product/${p.productId}?view=${mode ? "flat" : "model"}`}
             >
               <img
                 class="w-16 aspect-[3/4] object-cover"
@@ -139,6 +148,8 @@
   <section class="pad">
     <h2 class="heading">You may also like</h2>
     <Grid
+      {flat}
+      autoFlat={autoView}
       items={store.catalog.products
         .filter((x) => x.gender === p.gender && x.productId !== p.productId)
         .slice(0, 4)}
